@@ -1,1 +1,104 @@
-hi
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi Tab Opener</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    text-align:center;
+    padding:30px;
+}
+
+.container{
+    background:#fff;
+    max-width:450px;
+    margin:auto;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.15);
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    font-size:16px;
+}
+
+button{
+    padding:10px 20px;
+    margin:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Multi Tab Opener</h2>
+
+    <p>Target URL (কোড থেকে সেট করুন)</p>
+
+    <input type="number" id="tabCount" placeholder="কতটি ট্যাব খুলবে?" min="1">
+
+    <br>
+
+    <button onclick="openTabs()">Open Tabs</button>
+    <button onclick="closeTabs()">Close Tabs</button>
+
+    <p id="status"></p>
+</div>
+
+<script>
+// এখানে URL সেট করুন
+const TARGET_URL = "https://example.com";
+
+let openedTabs = [];
+
+function openTabs() {
+    let count = parseInt(document.getElementById("tabCount").value);
+
+    if (!count || count < 1) {
+        alert("সঠিক সংখ্যা লিখুন");
+        return;
+    }
+
+    openedTabs = [];
+
+    for (let i = 0; i < count; i++) {
+        let tab = window.open(TARGET_URL, "_blank");
+        if (tab) {
+            openedTabs.push(tab);
+        }
+    }
+
+    document.getElementById("status").innerText =
+        openedTabs.length + " টি ট্যাব খোলা হয়েছে";
+}
+
+function closeTabs() {
+    let closed = 0;
+
+    for (let tab of openedTabs) {
+        try {
+            if (tab && !tab.closed) {
+                tab.close();
+                closed++;
+            }
+        } catch(e){}
+    }
+
+    document.getElementById("status").innerText =
+        closed + " টি ট্যাব বন্ধ করার চেষ্টা করা হয়েছে";
+
+    openedTabs = [];
+}
+</script>
+
+</body>
+</html>
